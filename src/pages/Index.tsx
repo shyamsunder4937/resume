@@ -4,9 +4,14 @@ import { StepIndicator } from "@/components/StepIndicator";
 import { CircularProgress } from "@/components/CircularProgress";
 import { ScoreBreakdown } from "@/components/ScoreBreakdown";
 import { RecommendationCard } from "@/components/RecommendationCard";
+import { KeywordOptimizer } from "@/components/KeywordOptimizer";
+import { SkillGapAnalysis } from "@/components/SkillGapAnalysis";
+import { AITextSuggestions } from "@/components/AITextSuggestions";
+import { IndustryInsights } from "@/components/IndustryInsights";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Brain, Target, Sparkles, ArrowRight } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
@@ -40,7 +45,7 @@ const Index = () => {
     // Simulate API call - In real implementation, you would send to your API
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    // Mock results
+    // Mock results with enhanced AI features
     const mockResults = {
       overallScore: 78,
       metrics: [
@@ -78,7 +83,53 @@ const Index = () => {
           description: "Add a professional summary that highlights your relevant experience.",
           priority: "low" as const
         }
-      ]
+      ],
+      keywordSuggestions: [
+        { keyword: "React.js", frequency: 89, priority: "high" as const, category: "technical" as const },
+        { keyword: "TypeScript", frequency: 76, priority: "high" as const, category: "technical" as const },
+        { keyword: "Node.js", frequency: 67, priority: "medium" as const, category: "technical" as const },
+        { keyword: "Agile Methodology", frequency: 82, priority: "medium" as const, category: "industry" as const },
+        { keyword: "Team Leadership", frequency: 54, priority: "low" as const, category: "soft" as const },
+        { keyword: "Problem Solving", frequency: 43, priority: "low" as const, category: "soft" as const },
+      ],
+      skillGapAnalysis: [
+        { name: "React", hasSkill: true, importance: "critical" as const, marketDemand: 92 },
+        { name: "TypeScript", hasSkill: false, importance: "critical" as const, marketDemand: 87 },
+        { name: "Node.js", hasSkill: true, importance: "important" as const, marketDemand: 78 },
+        { name: "Docker", hasSkill: false, importance: "important" as const, marketDemand: 65 },
+        { name: "AWS", hasSkill: false, importance: "nice-to-have" as const, marketDemand: 89 },
+        { name: "GraphQL", hasSkill: true, importance: "nice-to-have" as const, marketDemand: 56 },
+      ],
+      textSuggestions: [
+        {
+          section: "Professional Summary",
+          original: "Experienced developer with good skills in web development.",
+          improved: "Results-driven Full Stack Developer with 5+ years of expertise building scalable web applications using React, Node.js, and modern JavaScript frameworks, delivering solutions that improved user engagement by 40% and reduced load times by 60%.",
+          reason: "More specific, quantified achievements, and relevant keywords",
+          impact: "high" as const
+        },
+        {
+          section: "Work Experience",
+          original: "Worked on various projects using different technologies.",
+          improved: "Led development of 3 high-traffic e-commerce platforms serving 100K+ users, implementing React/Redux frontend and Node.js microservices architecture, resulting in 35% increase in conversion rates and 50% reduction in page load times.",
+          reason: "Specific metrics, technologies, and business impact",
+          impact: "high" as const
+        }
+      ],
+      industryInsights: {
+        industry: "Software Development",
+        metrics: [
+          { label: "Technical Skills Coverage", value: 72, benchmark: 85, trend: "up" as const },
+          { label: "Keyword Optimization", value: 64, benchmark: 78, trend: "down" as const },
+          { label: "Experience Relevance", value: 88, benchmark: 80, trend: "up" as const },
+        ],
+        trends: [
+          { skill: "AI/Machine Learning", growth: 156, demand: "rising" as const },
+          { skill: "Cloud Architecture", growth: 89, demand: "rising" as const },
+          { skill: "DevOps/CI-CD", growth: 67, demand: "stable" as const },
+          { skill: "Cybersecurity", growth: 134, demand: "rising" as const },
+        ]
+      }
     };
 
     setAnalysisResults(mockResults);
@@ -257,17 +308,55 @@ const Index = () => {
               </Card>
             </div>
 
-            {/* Recommendations */}
+            {/* AI-Powered Analysis Tabs */}
             <Card className="p-8 shadow-card">
-              <RecommendationCard
-                recommendations={analysisResults?.recommendations || []}
-                onDownloadRevised={() => {
-                  toast({
-                    title: "Feature coming soon!",
-                    description: "Revised resume download will be available in the next update",
-                  });
-                }}
-              />
+              <Tabs defaultValue="recommendations" className="space-y-6">
+                <TabsList className="grid w-full grid-cols-5">
+                  <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
+                  <TabsTrigger value="keywords">Keywords</TabsTrigger>
+                  <TabsTrigger value="skills">Skills Gap</TabsTrigger>
+                  <TabsTrigger value="text">AI Suggestions</TabsTrigger>
+                  <TabsTrigger value="insights">Industry</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="recommendations" className="space-y-4">
+                  <RecommendationCard
+                    recommendations={analysisResults?.recommendations || []}
+                    onDownloadRevised={() => {
+                      toast({
+                        title: "Feature coming soon!",
+                        description: "Revised resume download will be available in the next update",
+                      });
+                    }}
+                  />
+                </TabsContent>
+                
+                <TabsContent value="keywords" className="space-y-4">
+                  <KeywordOptimizer
+                    suggestions={analysisResults?.keywordSuggestions || []}
+                  />
+                </TabsContent>
+                
+                <TabsContent value="skills" className="space-y-4">
+                  <SkillGapAnalysis
+                    skills={analysisResults?.skillGapAnalysis || []}
+                  />
+                </TabsContent>
+                
+                <TabsContent value="text" className="space-y-4">
+                  <AITextSuggestions
+                    suggestions={analysisResults?.textSuggestions || []}
+                  />
+                </TabsContent>
+                
+                <TabsContent value="insights" className="space-y-4">
+                  <IndustryInsights
+                    industry={analysisResults?.industryInsights?.industry || "Technology"}
+                    metrics={analysisResults?.industryInsights?.metrics || []}
+                    trends={analysisResults?.industryInsights?.trends || []}
+                  />
+                </TabsContent>
+              </Tabs>
             </Card>
           </div>
         )}
