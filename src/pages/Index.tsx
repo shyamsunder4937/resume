@@ -183,18 +183,13 @@ const Index = () => {
       <header className="glass-card sticky top-0 z-50 shadow-card">
         <div className="max-w-6xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="p-3 bg-gradient-primary rounded-xl shadow-card hover-scale">
-                <Brain className="w-8 h-8 text-primary-foreground" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-gradient">
-                  ATS Resume Analyzer
-                </h1>
-                <p className="text-base text-muted-foreground">
-                  AI-powered resume optimization for modern careers
-                </p>
-              </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gradient">
+                ATS Resume Analyzer
+              </h1>
+              <p className="text-base text-muted-foreground">
+                AI-powered resume optimization for modern careers
+              </p>
             </div>
             
             {currentStep === 2 && (
